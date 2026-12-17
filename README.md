@@ -23,7 +23,7 @@ A modular multi-agent toolkit for [Claude Code](https://code.claude.com): one en
 /plugin marketplace add makeower2/pp-agent
 /plugin install pp-agent@pp-agent
 ```
-(or `claude plugin marketplace add …` / `claude plugin install pp-agent@pp-agent` in a shell). Requires Python ≥ 3.9 (`python3` on PATH). Optional: `pip install pillow` (vouchers), `pip install segno` (voucher QR codes). Everything else is standard library. Update with `/plugin marketplace update`.
+(or `claude plugin marketplace add …` / `claude plugin install pp-agent@pp-agent` in a shell). Requires Python ≥ 3.10 (`python3` on PATH). Optional: `pip install pillow` (vouchers), `pip install segno` (voucher QR codes). Everything else is standard library. Update with `/plugin marketplace update`.
 
 ## Zero-typing mode (default)
 After install nothing has to be typed or configured: 
