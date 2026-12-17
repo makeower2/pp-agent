@@ -1,3 +1,11 @@
 # Changelog
-## 0.1.0 — unreleased
-Initial implementation: orchestrator skill + 24 specialist skills + internal protocol skill, 21 agents, security scanners, usage dashboard + budget hook, cache/changed-files, voucher generator, web snapshots, schedule generator, config CLI, CI workflows, docs.
+
+## 0.1.1 — 2026-12-17
+### Fixed
+- Code audit false positives: REST calls such as `api('DELETE', 'x/' + id` were reported as SQL injection, `RegExp.exec()` as `eval`, and `ECB` matched inside identifiers. On a real project high-severity noise dropped from 44 to 3 findings; real SQL concatenation/interpolation is still detected (new tests).
+- Bash-tool runs now prefer the same plugin data folder as hooks (`pp-agent-pp-agent`) when `CLAUDE_PLUGIN_DATA` is unset.
+### Changed
+- Version bumped so `claude plugin update` picks up the fixes.
+
+## 0.1.0 — 2026-12-17
+Initial release: orchestrator skill + 24 specialist skills + internal protocol skill, 21 agents, security scanners (secrets in tree/history, code heuristics, offline dependency hygiene), usage dashboard + budget hook, automatic session-start and post-edit checks, result cache, voucher generator (PNG/JPG/PDF), web snapshots, schedule generator, config CLI, CI workflows, bilingual (CS/EN) docs. MIT licensed.
