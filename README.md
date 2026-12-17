@@ -54,6 +54,8 @@ Slash commands are optional. By default (`autonomy.auto_route: true`) a session 
 - Usage numbers come from Claude Code's own transcripts. Per-module/per-agent-type consumption and standalone API usage are not available; costs are estimates from a price table you fill in.
 - Integrations (MCP, webhooks, external APIs) are prepared/generated per request and are only "working" once tested with your credentials.
 
+**Normal chat (claude.ai / desktop app)?** The plugin works in Claude Code only; for chat there is a separate skill ZIP: [docs/chat-skill.md](docs/chat-skill.md).
+
 **Start here:** [Installation guide · Návod k instalaci (CS/EN)](docs/install.md) · [What it can do · Co umí (CS/EN)](docs/capabilities.md)
 
 Docs: [architecture](docs/architecture.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) · [security](docs/security.md) · [token optimization](docs/token-optimization.md) · [agents](docs/agents.md) · [roadmap](docs/roadmap.md) · [status](docs/status.md)

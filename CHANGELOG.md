@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New: `pp-agent-chat.zip` — a claude.ai/desktop-chat *skill* edition generated from the agents and scripts (`scripts/build_chat_skill.py`, docs in `docs/chat-skill.md`, attached to future releases). Tested in a clean sandbox; live chat behaviour not yet tested.
+
 ## 0.1.2 — 2026-12-17
 ### Changed
 - Automatic session-start check now works on large existing projects: in git repos it uses `git ls-files` (honours `.gitignore`, so `node_modules`/build output no longer count toward the cap); default `max_files` raised to 20000; non-git projects over the cap are skipped quietly (tests added).

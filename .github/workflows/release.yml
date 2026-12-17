@@ -19,6 +19,7 @@ jobs:
         run: |
           mkdir dist
           git archive --format=zip --prefix=pp-agent/ -o "dist/pp-agent-${{ inputs.tag }}.zip" HEAD
+          python3 scripts/build_chat_skill.py --out dist/pp-agent-chat.zip
           (cd dist && sha256sum *.zip > SHA256SUMS)
           python3 - <<'PY'
           import json
