@@ -9,7 +9,7 @@
 # generated
 __pycache__/
 *.pyc
-vouchers/
+/vouchers/
 security-report.md
 audit-report.md
 sbom*.json
