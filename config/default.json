@@ -118,7 +118,8 @@
       "session_start_scan": true,
       "post_edit_scan": true,
       "max_files": 20000
-    }
+    },
+    "initial_survey": true
   },
   "web": {
     "respect_robots": true,

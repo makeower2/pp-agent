@@ -67,3 +67,37 @@ class TestAutopilot(unittest.TestCase):
         t = (ROOT / "skills" / "autopilot" / "SKILL.md").read_text()
         self.assertIn("NEVER install it yourself", t)
         self.assertNotIn("disable-model-invocation: true", t.split("---")[1])  # must be callable after the user's "yes"
+
+
+class TestFirstLook(unittest.TestCase):
+    def setUp(self):
+        self.data = tempfile.mkdtemp(); self.proj = tempfile.mkdtemp()
+        for i in range(3): (Path(self.proj) / f"m{i}.py").write_text("x=1")
+        (Path(self.proj) / "package.json").write_text("{}"); (Path(self.proj) / "README.md").write_text("hi")
+
+    def ctx(self, proj=None, cfg_off=False):
+        env = dict(os.environ, CLAUDE_PLUGIN_DATA=self.data, CLAUDE_PROJECT_DIR=proj or self.proj)
+        if cfg_off:
+            subprocess.run([sys.executable, str(PP), "config", "set", "autonomy.initial_survey", "false"], env=env, check=True, capture_output=True)
+        r = subprocess.run([sys.executable, str(PP), "hook", "sessionstart"], env=env, input="{}", capture_output=True, text=True, cwd=self.proj)
+        return json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"]
+
+    def test_first_session_gets_profile_once_per_project(self):
+        c = self.ctx()
+        self.assertIn("PP-AGENT FIRST LOOK", c); self.assertIn("Python 3", c); self.assertIn("Node", c); self.assertIn("not a git repository", c)
+        self.assertIn("even if the user only says hello", c)
+        self.assertNotIn("PP-AGENT FIRST LOOK", self.ctx())  # second session: no repeat
+        other = tempfile.mkdtemp(); (Path(other) / "a.go").write_text("package main")
+        self.assertIn("Go 1", self.ctx(other))  # a different project gets its own first look
+
+    def test_can_be_disabled_and_skips_home(self):
+        self.assertNotIn("FIRST LOOK", self.ctx(cfg_off=True))
+        self.data = tempfile.mkdtemp()
+        self.assertNotIn("FIRST LOOK", self.ctx(proj=str(Path.home())))
+
+    def test_profile_flags_missing_hygiene_and_git_state(self):
+        import projprofile as P
+        subprocess.run(["git", "-C", self.proj, "init", "-q", "-b", "main"], check=True)
+        files = [Path(self.proj) / "m0.py", Path(self.proj) / "README.md"]
+        t = P.as_text(P.profile(self.proj, files))
+        self.assertIn("git main", t); self.assertIn("missing:", t); self.assertIn("license", t)

@@ -155,6 +155,9 @@
               "minimum": 1
             }
           }
+        },
+        "initial_survey": {
+          "type": "boolean"
         }
       }
     },

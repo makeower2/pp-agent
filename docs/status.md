@@ -1,6 +1,6 @@
-# Status (version 0.1.4, verified 2026-12-17)
+# Status (version 0.1.5, verified 2026-12-17)
 
-**Verified here:** `python3 -m unittest discover -s tests -t .` → 78 tests OK (Python 3.14, Pillow 12); `claude plugin validate . --strict` (Claude Code 2.1.347) → *Validation passed*, all 3 hooks, 26 skill folders and 21 agents enumerated; only directory-listing warnings remain: icon only (license is MIT).
+**Verified here:** `python3 -m unittest discover -s tests -t .` → 81 tests OK (Python 3.14, Pillow 12); `claude plugin validate . --strict` (Claude Code 2.1.347) → *Validation passed*, all 3 hooks, 26 skill folders and 21 agents enumerated; only directory-listing warnings remain: icon only (license is MIT).
 **Not verified:** a live session with real model runs (the build sandbox's `claude -p` was not logged in) — i.e. how well the orchestrator picks agents, and **no token/cost benchmark across modes has been measured**; no numbers are claimed. Windows; QR embedding (needs `segno`, not installed here; code path untested); GitHub Actions workflows (YAML parsed, never run).
 
 | Status | Items |

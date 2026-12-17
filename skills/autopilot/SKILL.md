@@ -18,6 +18,7 @@ Helper prefix (`$PP` below): `CLAUDE_PLUGIN_DATA="${CLAUDE_PLUGIN_DATA}" python3
    a. If a scheduled-tasks tool is available (Claude desktop app: `create_scheduled_task`), create one: `taskId` `pp-agent-autopilot-<project-name>`, the prompt from step 2, `cronExpression` (5 fields, local time), a short description. If it is refused or unavailable, go to b.
    b. Otherwise generate an OS/CI definition: `$PP schedule --name pp-autopilot --prompt "<prompt>" --cron "<cron>" --project "<project folder>" --scope read-only` and show it. NEVER install it yourself; give the exact steps and let the user do it.
 4. Record it: `$PP autopilot enable --project "<project folder>" --cron "<cron>" --scope <scope> --backend <app-scheduled-task|external>`.
-5. Say how to switch it off ("turn off automatic checks" → `$PP autopilot disable --project "<folder>"` and delete/disable the scheduled task).
+5. Offer to run the first check right now (do not make the user wait until Monday): if a `run_scheduled_task` tool is available, run the task you just created; otherwise run the prompt from step 2 yourself in this session.
+6. Say how to switch it off ("turn off automatic checks" → `$PP autopilot disable --project "<folder>"` and delete/disable the scheduled task).
 **Off:** disable as above, and delete or pause the scheduled task if you created one.
 Be honest: it is opt-in, each run costs tokens, nothing runs while the computer/app is off.

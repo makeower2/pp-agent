@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-17
+### Added
+- **First look:** in the first session of every project the hook gives Claude a zero-token project profile (languages, stack, git state, missing hygiene) plus the first-run findings and tells it to open its first reply with a short survey and suggestions, no matter what the user types. Opt out: `autonomy.initial_survey=false`.
+- Autopilot offers to run the first check immediately after being enabled.
+
 ## 0.1.4 — 2026-12-17
 ### Added
 - New: **Autopilot** — one-time opt-in offer at first session; after "yes" the `autopilot` skill creates a weekly scheduled task (desktop-app scheduled task, or generated cron/systemd/CI definition) that checks changed files, verifies findings, runs project tests and reports suggestions; `safe-fix` or `report-only` scope, never commits/pushes. State/prompt builder in `scripts/automation/autopilot.py`; 8 new tests. Live behaviour of the scheduled run not yet observed.

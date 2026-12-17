@@ -77,6 +77,27 @@ def _auto_scan_changed(cfg):
     return _summarize(found)
 
 
+def _initial_survey(cfg):
+    """Once per project: zero-token profile text for the first reply; None if already done/disabled/not a project."""
+    if not cfg["autonomy"].get("initial_survey", True):
+        return None
+    import cache, projprofile as profile
+    from ppcommon import project_dir, project_state_dir
+    root = project_dir().resolve()
+    if root == Path.home().resolve() or root == Path("/"):
+        return None
+    flag = project_state_dir() / "surveyed.json"
+    if flag.exists():
+        return None
+    pf = cache.project_files(root, cfg["autonomy"]["auto_checks"]["max_files"])
+    if pf is None:
+        flag.write_text("{}")
+        return "large project (over the file cap): profile skipped; ask the user which folder to look at first."
+    text = profile.as_text(profile.profile(root, pf))
+    flag.write_text(json.dumps({"surveyed": True}))
+    return text
+
+
 def post_edit(d):
     import secretscan, codeaudit
     from ppcommon import read_text_safe
@@ -116,6 +137,15 @@ def session_start(d):
         if s:
             msg += ("\nPP-Agent auto-check (files changed since last session) found high-severity candidates:\n" + s +
                     "\nTell the user briefly at your first reply, verify them, and offer fixes. Do not start scanning everything again.")
+    try:
+        survey = _initial_survey(cfg)
+        if survey:
+            msg += ("\nPP-AGENT FIRST LOOK (first session in this project, run it automatically even if the user only says hello): start your first reply with a "
+                    "short 'PP-Agent first look' (max 12 lines): what the project is (from the profile below), the top findings above if any (verify by reading the "
+                    "code, drop false positives), and 3-5 concrete, prioritised suggestions. Use no subagents unless a finding is serious. Then answer the user's "
+                    "actual request.\nPROFILE: " + survey)
+    except Exception:
+        pass
     try:
         import autopilot
         from ppcommon import project_dir
