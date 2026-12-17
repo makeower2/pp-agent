@@ -1,6 +1,6 @@
 """Result cache + changed-file detection. Keys are caller-chosen strings; stored under the per-project state dir
 (outside the repo). Entries expire by TTL class from config (web/analysis/research)."""
-import hashlib, json, sys, time
+import hashlib, itertools, json, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from ppcommon import project_state_dir, load_config, iter_files, project_dir
@@ -61,13 +61,30 @@ def file_hash(p):
     return h.hexdigest()
 
 
-def changed_files(scope="default", root=None, commit=True):
+def project_files(root, cap=None):
+    """Project files: `git ls-files` (tracked + untracked, honours .gitignore) in git repos, else a capped walk.
+    Returns None if the project has more than `cap` files (caller skips instead of scanning huge trees)."""
+    root = Path(root)
+    try:
+        r = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"], capture_output=True, timeout=15)
+        if r.returncode == 0:
+            names = [n for n in r.stdout.decode("utf-8", "replace").split("\0") if n]
+            if cap is not None and len(names) > cap:
+                return None
+            return [root / n for n in names if (root / n).is_file() and not (root / n).is_symlink()]
+    except Exception:
+        pass
+    files = list(itertools.islice(iter_files(root), (cap or 10**9) + 1))
+    return None if cap is not None and len(files) > cap else files
+
+
+def changed_files(scope="default", root=None, commit=True, files=None):
     """Files new/modified since the last recorded run for `scope`. commit=False peeks without updating."""
     root = Path(root or project_dir()).resolve()
     snap = _load("snapshots.json")
     prev = snap.get(scope, {})
     cur = {}
-    for p in iter_files(root):
+    for p in (files if files is not None else iter_files(root)):
         try:
             st = p.stat()
         except OSError:

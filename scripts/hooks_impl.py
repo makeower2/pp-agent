@@ -62,9 +62,10 @@ def _auto_scan_changed(cfg):
     if root == Path.home().resolve() or root == Path("/"):
         return ""
     cap = cfg["autonomy"]["auto_checks"]["max_files"]
-    if sum(1 for _ in itertools.islice(iter_files(root), cap + 1)) > cap:
+    pf = cache.project_files(root, cap)
+    if pf is None:
         return ""
-    ch = cache.changed_files("autostart", root)
+    ch = cache.changed_files("autostart", root, files=pf)
     files = [root / r for r in ch["changed"]]
     found = []
     for f in files:

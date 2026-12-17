@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Automatic session-start check now works on large existing projects: in git repos it uses `git ls-files` (honours `.gitignore`, so `node_modules`/build output no longer count toward the cap); default `max_files` raised to 20000; non-git projects over the cap are skipped quietly (tests added).
+
 ## 0.1.1 — 2026-12-17
 ### Fixed
 - Code audit false positives: REST calls such as `api('DELETE', 'x/' + id` were reported as SQL injection, `RegExp.exec()` as `eval`, and `ECB` matched inside identifiers. On a real project high-severity noise dropped from 44 to 3 findings; real SQL concatenation/interpolation is still detected (new tests).

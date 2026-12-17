@@ -26,4 +26,4 @@ python3 scripts/pp.py config set modules.seo false --project
 Secrets: environment variables or Claude Code `userConfig` with `sensitive: true`. The CLI refuses keys named like `*_key`, `*_secret`, `*_token`, `*_password`.
 Limitation: `modules.*`, `autonomy.*`, `max_parallel_agents`, `max_output_lines` are policy hints read by the orchestrator, not hard enforcement.
 
-`autonomy.auto_checks`: `session_start_scan`, `post_edit_scan` (both default true), `max_files` (3000; larger projects/home directory are skipped at session start).
+`autonomy.auto_checks`: `session_start_scan`, `post_edit_scan` (both default true), `max_files` (20000; larger projects/home directory are skipped at session start).

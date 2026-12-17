@@ -204,3 +204,28 @@ class TestAutoChecks(unittest.TestCase):
         self.env["CLAUDE_PROJECT_DIR"] = str(Path.home())
         out = json.loads(self.hook("sessionstart", {}).stdout)["hookSpecificOutput"]["additionalContext"]
         self.assertNotIn("auto-check", out)
+
+
+class TestExistingProjects(unittest.TestCase):
+    def _hook(self, proj, data):
+        env = dict(os.environ, CLAUDE_PLUGIN_DATA=data, CLAUDE_PROJECT_DIR=proj)
+        r = subprocess.run([sys.executable, str(PP), "hook", "sessionstart"], env=env, input="{}", capture_output=True, text=True, cwd=proj)
+        return json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"]
+
+    def test_git_project_with_huge_ignored_dir_is_still_checked(self):
+        proj = tempfile.mkdtemp(); data = tempfile.mkdtemp()
+        subprocess.run(["git", "-C", proj, "init", "-q"], check=True)
+        (Path(proj) / ".gitignore").write_text("big/\n")
+        (Path(proj) / "big").mkdir()
+        for i in range(60): (Path(proj) / "big" / f"f{i}.txt").write_text("x")
+        (Path(proj) / "a.py").write_text(f"T='{FAKE_GH}'\n")
+        env = dict(os.environ, CLAUDE_PLUGIN_DATA=data, CLAUDE_PROJECT_DIR=proj)
+        subprocess.run([sys.executable, str(PP), "config", "set", "autonomy.auto_checks.max_files", "10"], env=env, check=True, capture_output=True)
+        self.assertIn("github-token", self._hook(proj, data))  # 62 files on disk, only 2 are project files
+
+    def test_non_git_project_over_cap_is_skipped_quietly(self):
+        proj = tempfile.mkdtemp(); data = tempfile.mkdtemp()
+        for i in range(30): (Path(proj) / f"f{i}.py").write_text("x=1")
+        env = dict(os.environ, CLAUDE_PLUGIN_DATA=data, CLAUDE_PROJECT_DIR=proj)
+        subprocess.run([sys.executable, str(PP), "config", "set", "autonomy.auto_checks.max_files", "10"], env=env, check=True, capture_output=True)
+        self.assertNotIn("auto-check", self._hook(proj, data))
