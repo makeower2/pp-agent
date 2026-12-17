@@ -1,7 +1,7 @@
 {
   "name": "pp-agent",
   "displayName": "PP-Agent",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "description": "Modular multi-agent toolkit for Claude Code: one entry skill that routes to specialist agents, with a security center, token/cost optimizer and automation helpers. No telemetry.",
   "author": {"name": "PP-Agent contributors"},

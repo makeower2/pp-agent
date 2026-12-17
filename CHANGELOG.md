@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.1.4 — 2026-12-17
+### Added
 - New: **Autopilot** — one-time opt-in offer at first session; after "yes" the `autopilot` skill creates a weekly scheduled task (desktop-app scheduled task, or generated cron/systemd/CI definition) that checks changed files, verifies findings, runs project tests and reports suggestions; `safe-fix` or `report-only` scope, never commits/pushes. State/prompt builder in `scripts/automation/autopilot.py`; 8 new tests. Live behaviour of the scheduled run not yet observed.
 
 ## 0.1.3 — 2026-12-17
