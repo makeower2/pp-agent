@@ -7,12 +7,12 @@ from ppcommon import iter_files, read_text_safe
 EXT = {".py", ".js", ".jsx", ".ts", ".tsx", ".php", ".rb", ".java", ".go", ".cs", ".sh", ".yml", ".yaml", ".html", ".vue", ".rs", ".sql", ".tf"}
 R = lambda p: re.compile(p)
 RULES = [
-    ("sql-injection", "high", "SQL built by string concat/format with variables", R(r"""(?i)(execute|query|raw)\s*\(\s*(f["']|["'][^"']*["']\s*(\+|%|\.format)).*(select|insert|update|delete)|(select|insert|update|delete)\b[^;\n]{0,80}["']\s*\+\s*\w+|f["'](select|insert|update|delete)\b[^"']*\{""")),
+    ("sql-injection", "high", "SQL built by string concat/format/interpolation with variables", R(r"""(?i)\b(select\b[^;\n"']{0,120}\bfrom\b|insert\s+into\b|update\s+[\w.`"]+\s+set\b|delete\s+from\b)[^\n]{0,160}?(["'`]\s*\+\s*[\w(]|\$\{|\{[\w.\[\]'"]+\}|["']\s*%\s*[\w(]|\.format\()""")),
     ("command-injection", "high", "Shell command with shell=True / os.system / exec on dynamic input", R(r"""shell\s*=\s*True|os\.system\(|child_process\.exec\(|\beval\(\s*[a-zA-Z_]|subprocess\.getoutput""")),
-    ("code-eval", "high", "Dynamic code evaluation", R(r"""\b(eval|exec)\(\s*[^)'"\s]|new Function\(|pickle\.loads?\(|yaml\.load\((?!.*Loader=)""")),
+    ("code-eval", "high", "Dynamic code evaluation", R(r"""(?<![.\w])(eval|exec)\(\s*[^)'"\s/]|new Function\(|pickle\.loads?\(|yaml\.load\((?!.*Loader=)""")),
     ("xss-sink", "medium", "Unescaped HTML sink", R(r"""innerHTML\s*=|dangerouslySetInnerHTML|document\.write\(|v-html=|\|\s*safe\b|mark_safe\(""")),
     ("ssrf-candidate", "medium", "Server-side fetch of possibly user-controlled URL", R(r"""(requests\.(get|post)|urlopen|fetch|axios\.(get|post)|http\.Get)\(\s*(request|req|params|input|user|url)\b""")),
-    ("weak-crypto", "medium", "Weak hash/cipher", R(r"""(?i)\b(md5|sha1)\s*\(|hashlib\.(md5|sha1)\(|createHash\(['"](md5|sha1)['"]\)|\bDES\b|ECB""")),
+    ("weak-crypto", "medium", "Weak hash/cipher", R(r"""(?i)\b(md5|sha1)\s*\(|hashlib\.(md5|sha1)\(|createHash\(['"](md5|sha1)['"]\)|(?-i:\bDES\b|\bECB\b)""")),
     ("tls-verify-off", "high", "TLS verification disabled", R(r"""verify\s*=\s*False|rejectUnauthorized\s*:\s*false|InsecureSkipVerify\s*:\s*true|NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['"]?0|curl\s[^\n]*\s-k\b""")),
     ("insecure-random", "low", "Non-cryptographic RNG (check if used for tokens/ids)", R(r"""Math\.random\(\)|\brandom\.(random|randint|choice)\(""")),
     ("csrf-disabled", "medium", "CSRF protection disabled", R(r"""csrf_exempt|csrf\(\)\.disable|WTF_CSRF_ENABLED\s*=\s*False""")),

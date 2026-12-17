@@ -12,7 +12,7 @@ def data_dir() -> Path:
         p = Path(d)
     else:  # Bash-tool runs lack the variable: reuse the folder Claude Code created for hooks, if present
         base = Path.home() / ".claude" / "plugins" / "data"
-        found = sorted(base.glob("pp-agent*")) if base.exists() else []
+        found = sorted(base.glob("pp-agent*"), key=lambda x: (x.name != "pp-agent-pp-agent", x.name)) if base.exists() else []
         p = found[0] if found else base / "pp-agent"
     p.mkdir(parents=True, exist_ok=True)
     return p

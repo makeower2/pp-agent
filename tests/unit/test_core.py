@@ -84,6 +84,16 @@ class TestAudit(Base):
         (d / "ok.py").write_text('cur.execute("SELECT * FROM t WHERE id=%s", (uid,))\n')
         self.assertEqual(codeaudit.audit(d), [])
 
+    def test_no_false_positives_on_rest_calls_and_regex_exec(self):
+        d = Path(self.tmp) / "fp"; d.mkdir()
+        (d / "a.js").write_text("const r = await api('DELETE', 'protocols/' + p.id);\nconst m = /^(\\d+)$/.exec(iso || '');\nconst s = h('select', {id: 'x' + key});\nfunction windowSpecBox(a) {}\n")
+        self.assertEqual(codeaudit.audit(d), [])
+
+    def test_real_sql_variants_still_flagged(self):
+        d = Path(self.tmp) / "sq"; d.mkdir()
+        (d / "a.py").write_text('q = f"select * from users where id={uid}"\nq2 = "delete from t where a=" + a\nq3 = "update t set x=%s" % v\n')
+        self.assertEqual(len(codeaudit.audit(d)), 3)
+
     def test_deps(self):
         d = Path(self.tmp) / "d"; d.mkdir()
         (d / "package.json").write_text(json.dumps({"dependencies": {"left": "*"}, "scripts": {"postinstall": "x"}}))
