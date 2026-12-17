@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PP-Agent configuration",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "mode": {
+      "enum": [
+        "MAXIMUM_ECONOMY",
+        "BALANCED",
+        "QUALITY",
+        "ADAPTIVE"
+      ]
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "modes": {
+      "type": "object"
+    },
+    "pricing_usd_per_mtok": {
+      "type": "object"
+    },
+    "cache": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "ttl_hours": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "max_entries": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "error",
+            "warn",
+            "info",
+            "debug"
+          ]
+        },
+        "log_to_file": {
+          "type": "boolean"
+        },
+        "redact_secrets": {
+          "type": "boolean"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "block_dangerous_commands": {
+          "type": "boolean"
+        },
+        "guard_secret_writes": {
+          "type": "boolean"
+        },
+        "scan_git_history": {
+          "type": "boolean"
+        },
+        "history_max_commits": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auto_fix": {
+          "enum": [
+            "off",
+            "propose",
+            "safe-only"
+          ]
+        },
+        "allowed_network_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "default_scope": {
+          "enum": [
+            "read-only",
+            "project-write"
+          ]
+        },
+        "require_confirmation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "cautious",
+            "balanced",
+            "autonomous"
+          ]
+        },
+        "allow_edits": {
+          "type": "string"
+        },
+        "allow_commands": {
+          "type": "string"
+        },
+        "auto_route": {
+          "type": "boolean"
+        },
+        "auto_checks": {
+          "type": "object",
+          "properties": {
+            "session_start_scan": {
+              "type": "boolean"
+            },
+            "post_edit_scan": {
+              "type": "boolean"
+            },
+            "max_files": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "web": {
+      "type": "object",
+      "properties": {
+        "respect_robots": {
+          "type": "boolean"
+        },
+        "user_agent": {
+          "type": "string"
+        },
+        "timeout_s": {
+          "type": "number"
+        },
+        "max_bytes": {
+          "type": "integer"
+        },
+        "min_delay_s": {
+          "type": "number"
+        }
+      }
+    },
+    "integrations": {
+      "type": "object"
+    }
+  }
+}

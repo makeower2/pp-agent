@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "mode": "BALANCED",
+  "modules": {
+    "research": true,
+    "creative": true,
+    "business": true,
+    "pricing": true,
+    "marketing": true,
+    "voucher": true,
+    "security": true,
+    "architect": true,
+    "developer": true,
+    "code-auditor": true,
+    "testing": true,
+    "ui-ux": true,
+    "data": true,
+    "documents": true,
+    "seo": true,
+    "database": true,
+    "performance": true,
+    "integration": true,
+    "automation": true,
+    "project-manager": true,
+    "learning": true,
+    "web": true
+  },
+  "limits": {
+    "daily_tokens": 0,
+    "monthly_tokens": 0,
+    "daily_cost_usd": 0,
+    "monthly_cost_usd": 0,
+    "api_calls_per_day": 0,
+    "max_parallel_agents": 3,
+    "max_automated_jobs": 5,
+    "max_output_lines": 80
+  },
+  "modes": {
+    "MAXIMUM_ECONOMY": {
+      "max_agents": 1,
+      "max_parallel": 1,
+      "output": "terse",
+      "verify": "minimal",
+      "agent_model_floor": "haiku"
+    },
+    "BALANCED": {
+      "max_agents": 3,
+      "max_parallel": 2,
+      "output": "concise",
+      "verify": "standard",
+      "agent_model_floor": "default"
+    },
+    "QUALITY": {
+      "max_agents": 6,
+      "max_parallel": 3,
+      "output": "detailed",
+      "verify": "thorough",
+      "agent_model_floor": "default"
+    },
+    "ADAPTIVE": {
+      "max_agents": 6,
+      "max_parallel": 3,
+      "output": "concise",
+      "verify": "by_complexity",
+      "agent_model_floor": "default"
+    }
+  },
+  "pricing_usd_per_mtok": {
+    "_note": "USER-EDITABLE ESTIMATE TABLE. Not authoritative; check your provider's current price list. 0 means unknown -> cost shown as n/a.",
+    "default": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "ttl_hours": {
+      "web": 24,
+      "analysis": 168,
+      "research": 72
+    },
+    "max_entries": 500
+  },
+  "logging": {
+    "level": "info",
+    "log_to_file": false,
+    "redact_secrets": true
+  },
+  "security": {
+    "block_dangerous_commands": true,
+    "guard_secret_writes": true,
+    "scan_git_history": true,
+    "history_max_commits": 500,
+    "auto_fix": "propose",
+    "allowed_network_hosts": []
+  },
+  "automation": {
+    "enabled": true,
+    "default_scope": "read-only",
+    "require_confirmation": [
+      "delete",
+      "deploy",
+      "publish",
+      "payment",
+      "permissions",
+      "prod-db",
+      "send-external"
+    ]
+  },
+  "autonomy": {
+    "level": "balanced",
+    "allow_edits": "ask-once-per-task",
+    "allow_commands": "claude-code-permissions",
+    "auto_route": true,
+    "auto_checks": {
+      "session_start_scan": true,
+      "post_edit_scan": true,
+      "max_files": 3000
+    }
+  },
+  "web": {
+    "respect_robots": true,
+    "user_agent": "pp-agent-web/1.0 (+user-initiated)",
+    "timeout_s": 15,
+    "max_bytes": 2000000,
+    "min_delay_s": 2
+  },
+  "integrations": {}
+}

@@ -1,0 +1,33 @@
+name: Release (draft only)
+# Prepares artifacts + checksums + SBOM and creates a DRAFT release. A human must review and publish it.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "Tag, e.g. v0.1.0", required: true}
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: true}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow && python3 -m unittest discover -s tests -t .
+      - name: Archive, checksums, minimal SBOM
+        run: |
+          mkdir dist
+          git archive --format=zip --prefix=pp-agent/ -o "dist/pp-agent-${{ inputs.tag }}.zip" HEAD
+          (cd dist && sha256sum *.zip > SHA256SUMS)
+          python3 - <<'PY'
+          import json
+          json.dump({"bomFormat":"CycloneDX","specVersion":"1.5","version":1,
+            "metadata":{"component":{"type":"application","name":"pp-agent"}},
+            "components":[{"type":"library","name":"pillow","scope":"optional"},{"type":"library","name":"segno","scope":"optional"}],
+            "properties":[{"name":"note","value":"No required runtime dependencies; Python standard library only."}]},
+            open("dist/sbom.cdx.json","w"), indent=2)
+          PY
+      - name: Draft release
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: gh release create "${{ inputs.tag }}" dist/* --draft --title "${{ inputs.tag }}" --notes-file CHANGELOG.md

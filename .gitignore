@@ -1,0 +1,17 @@
+# secrets & local state - never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pp-agent/cache/
+.pp-agent/local*.json
+# generated
+__pycache__/
+*.pyc
+vouchers/
+security-report.md
+audit-report.md
+sbom*.json
+dist/
+.venv/

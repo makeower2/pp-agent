@@ -1,0 +1,8 @@
+{
+  "name": "pp-agent",
+  "description": "PP-Agent: modular multi-agent toolkit for Claude Code",
+  "owner": {"name": "PP-Agent contributors"},
+  "plugins": [
+    {"name": "pp-agent", "source": "./", "description": "Orchestrator skill, 21 specialist agents, security center, token/cost tools, automation helpers. No telemetry."}
+  ]
+}
