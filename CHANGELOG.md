@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 — 2026-12-17
+### Added
 - New: `pp-agent-chat.zip` — a claude.ai/desktop-chat *skill* edition generated from the agents and scripts (`scripts/build_chat_skill.py`, docs in `docs/chat-skill.md`, attached to future releases). Tested in a clean sandbox; live chat behaviour not yet tested.
 
 ## 0.1.2 — 2026-12-17
