@@ -22,6 +22,9 @@ code line
 
 
 def text_of(pdf):
+    import shutil
+    if not shutil.which("pdftotext"):
+        return None  # poppler not installed (e.g. CI runner): text checks are skipped, structure checks still run
     r = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
