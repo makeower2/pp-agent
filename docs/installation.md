@@ -2,7 +2,7 @@
 
 **From GitHub (after you publish the repo):**
 ```bash
-claude plugin marketplace add <owner>/<repo>
+claude plugin marketplace add makeower2/pp-agent
 claude plugin install pp-agent@pp-agent
 ```
 In a session use `/reload-plugins` after changes. **Local development:** `claude --plugin-dir /path/to/pp-agent`.
