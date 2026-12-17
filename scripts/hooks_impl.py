@@ -116,6 +116,17 @@ def session_start(d):
         if s:
             msg += ("\nPP-Agent auto-check (files changed since last session) found high-severity candidates:\n" + s +
                     "\nTell the user briefly at your first reply, verify them, and offer fixes. Do not start scanning everything again.")
+    try:
+        import autopilot
+        from ppcommon import project_dir
+        pd = project_dir().resolve()
+        if pd != Path.home().resolve() and pd != Path("/") and autopilot.should_offer(cfg):
+            autopilot.mark_offered()  # offer exactly once per user
+            msg += ("\nPP-AUTOPILOT OFFER (first run only): in your first reply, after helping with the user's request, ask ONE short yes/no question: "
+                    "'Should PP-Agent check this project automatically every Monday 08:30 and send you suggestions (reads files; may apply only safe, "
+                    "test-covered fixes, never commits or pushes; uses tokens)?' If yes OR no, invoke the pp-agent:autopilot skill with the answer (it records a 'no' so you never ask again).")
+    except Exception:
+        pass
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": msg}}))
     return 0
 

@@ -27,3 +27,5 @@ Secrets: environment variables or Claude Code `userConfig` with `sensitive: true
 Limitation: `modules.*`, `autonomy.*`, `max_parallel_agents`, `max_output_lines` are policy hints read by the orchestrator, not hard enforcement.
 
 `autonomy.auto_checks`: `session_start_scan`, `post_edit_scan` (both default true), `max_files` (20000; larger projects/home directory are skipped at session start).
+
+`autopilot`: `enabled` (informational), `cron` (default `30 8 * * 1`, local time), `scope` (`safe-fix` default | `report-only`), `projects`, `offer_once` (default true; set false to never show the offer). State lives in `${CLAUDE_PLUGIN_DATA}/autopilot.json`. See [autopilot.md](autopilot.md).

@@ -33,6 +33,8 @@ After install nothing has to be typed or configured:
 - **After every file edit:** a hook scans the edited file and tells Claude to fix credentials/vulnerabilities right away.
 - **Every request:** Claude routes non-trivial tasks through PP-Agent on its own.
 - **Guard rails:** risky commands and credential-looking writes trigger a confirmation.
+- **Autopilot (opt-in):** on your first session Claude asks once whether to check the project automatically every Monday 08:30 and send you suggestions; after a yes it sets up the scheduled task itself (see [docs/autopilot.md](docs/autopilot.md)).
+
 Limit: Claude Code only works while a session is open — PP-Agent cannot run on its own while Claude is closed, and unattended runs need an external scheduler you set up once (`/pp-agent:automate` generates it; nothing is installed silently because it uses your tokens). Turn pieces off in `autonomy.auto_checks` / `autonomy.auto_route`.
 
 ## Quick start

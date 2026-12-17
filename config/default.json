@@ -127,5 +127,12 @@
     "max_bytes": 2000000,
     "min_delay_s": 2
   },
-  "integrations": {}
+  "integrations": {},
+  "autopilot": {
+    "enabled": false,
+    "cron": "30 8 * * 1",
+    "scope": "safe-fix",
+    "projects": [],
+    "offer_once": true
+  }
 }

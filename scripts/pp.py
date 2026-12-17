@@ -30,6 +30,7 @@ def main(argv=None):
     v.add_argument("--valid-days", type=int, default=365); v.add_argument("--terms", default=""); v.add_argument("--prefix", default="PP"); v.add_argument("--subtitle", default=""); v.add_argument("--no-qr", action="store_true")
     sc = sp.add_parser("schedule"); sc.add_argument("--name", required=True); sc.add_argument("--prompt", required=True); sc.add_argument("--cron", required=True); sc.add_argument("--project", default="."); sc.add_argument("--scope", default="read-only", choices=["read-only", "project-write"])
     r = sp.add_parser("report"); r.add_argument("findings_json"); r.add_argument("--title", default="PP-Agent report")
+    ap_ = sp.add_parser("autopilot"); ap_.add_argument("action", choices=["status", "offered", "decline", "enable", "disable", "prompt"]); ap_.add_argument("--project", default="."); ap_.add_argument("--cron"); ap_.add_argument("--scope", choices=["report-only", "safe-fix"]); ap_.add_argument("--backend", default="app-scheduled-task")
     sp.add_parser("validate-plugin"); sp.add_parser("footprint")
     h = sp.add_parser("hook"); h.add_argument("event")
 
@@ -100,6 +101,15 @@ def main(argv=None):
     elif args.cmd == "validate-plugin":
         import validate_plugin
         e = validate_plugin.run(); out({"valid": not e, "errors": e}); return 1 if e else 0
+    elif args.cmd == "autopilot":
+        import autopilot as A
+        proj = str(Path(args.project).resolve())
+        if args.action == "status": out(dict(A.state(), would_offer=A.should_offer(), defaults=load_config()["autopilot"]))
+        elif args.action == "offered": out(A.mark_offered())
+        elif args.action == "decline": out(A.decline())
+        elif args.action == "enable": out(A.enable(proj, args.cron, args.scope, args.backend))
+        elif args.action == "disable": out(A.disable(None if args.project == "ALL" else proj))
+        else: out(A.run_prompt(proj, args.scope or load_config()["autopilot"]["scope"]))
     elif args.cmd == "footprint":
         import footprint
         out(footprint.measure())

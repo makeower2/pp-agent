@@ -180,6 +180,32 @@
     },
     "integrations": {
       "type": "object"
+    },
+    "autopilot": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "cron": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "report-only",
+            "safe-fix"
+          ]
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offer_once": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }
