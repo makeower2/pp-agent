@@ -19,11 +19,13 @@ A modular multi-agent toolkit for [Claude Code](https://code.claude.com): one en
 
 ## Install
 
-```text
-/plugin marketplace add makeower2/pp-agent
-/plugin install pp-agent@pp-agent
+Step-by-step guide in Czech and English: [docs/install.md](docs/install.md). Short version:
+
+```bash
+claude plugin marketplace add makeower2/pp-agent
+claude plugin install pp-agent@pp-agent
 ```
-(or `claude plugin marketplace add …` / `claude plugin install pp-agent@pp-agent` in a shell). Requires Python ≥ 3.10 (`python3` on PATH). Optional: `pip install pillow` (vouchers), `pip install segno` (voucher QR codes). Everything else is standard library. Update with `/plugin marketplace update`.
+Requires Python ≥ 3.10 (`python3` on PATH). Optional: `python3 -m pip install pillow segno` (vouchers, QR codes). Everything else is standard library. Update: `claude plugin marketplace update pp-agent && claude plugin update pp-agent@pp-agent`.
 
 ## Zero-typing mode (default)
 After install nothing has to be typed or configured: 
@@ -51,5 +53,7 @@ Slash commands are optional. By default (`autonomy.auto_route: true`) a session 
 - A process that uses an API key must be able to read it; PP-Agent finds and helps rotate leaked keys but cannot protect a key from the process that needs it.
 - Usage numbers come from Claude Code's own transcripts. Per-module/per-agent-type consumption and standalone API usage are not available; costs are estimates from a price table you fill in.
 - Integrations (MCP, webhooks, external APIs) are prepared/generated per request and are only "working" once tested with your credentials.
+
+**Start here:** [Installation guide · Návod k instalaci (CS/EN)](docs/install.md) · [What it can do · Co umí (CS/EN)](docs/capabilities.md)
 
 Docs: [architecture](docs/architecture.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) · [security](docs/security.md) · [token optimization](docs/token-optimization.md) · [agents](docs/agents.md) · [roadmap](docs/roadmap.md) · [status](docs/status.md)
