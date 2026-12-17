@@ -129,6 +129,9 @@ def session_start(d):
                 "business, marketing, vouchers, code, tests, docs, data, SEO, automation) invoke the pp-agent:pp-agent skill yourself "
                 "and delegate to the matching pp-agent:* subagents without being asked. Trivial questions: answer directly. "
                 "Still ask before destructive, public, paid or irreversible actions.")
+    if cfg.get("output", {}).get("pdf_reports", True):
+        msg += (" PDF OUTPUT: put every substantial answer (advice, findings, suggestions, plans, price lists, reports) into a PDF via the "
+                "pp-agent:pdf skill and give the user a short chat summary plus the file path.")
     if cfg["autonomy"]["auto_checks"]["session_start_scan"]:
         try:
             s = _auto_scan_changed(cfg)

@@ -209,6 +209,17 @@
           "type": "boolean"
         }
       }
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "pdf_reports": {
+          "type": "boolean"
+        },
+        "pdf_dir": {
+          "type": "string"
+        }
+      }
     }
   }
 }

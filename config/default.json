@@ -135,5 +135,9 @@
     "scope": "safe-fix",
     "projects": [],
     "offer_once": true
+  },
+  "output": {
+    "pdf_reports": true,
+    "pdf_dir": ""
   }
 }

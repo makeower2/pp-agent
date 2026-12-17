@@ -4,7 +4,7 @@ import argparse, json, sys
 from pathlib import Path
 
 H = Path(__file__).resolve().parent
-for sub in ("lib", "security", "optimization", "reporting", "web", "vouchers", "automation", "validation", "."):
+for sub in ("lib", "security", "optimization", "reporting", "web", "vouchers", "automation", "validation", "documents", "."):
     sys.path.insert(0, str(H / sub))
 
 
@@ -31,6 +31,7 @@ def main(argv=None):
     sc = sp.add_parser("schedule"); sc.add_argument("--name", required=True); sc.add_argument("--prompt", required=True); sc.add_argument("--cron", required=True); sc.add_argument("--project", default="."); sc.add_argument("--scope", default="read-only", choices=["read-only", "project-write"])
     r = sp.add_parser("report"); r.add_argument("findings_json"); r.add_argument("--title", default="PP-Agent report")
     ap_ = sp.add_parser("autopilot"); ap_.add_argument("action", choices=["status", "offered", "decline", "enable", "disable", "prompt"]); ap_.add_argument("--project", default="."); ap_.add_argument("--cron"); ap_.add_argument("--scope", choices=["report-only", "safe-fix"]); ap_.add_argument("--backend", default="app-scheduled-task")
+    pd = sp.add_parser("pdf"); pd.add_argument("input", help="Markdown file, or - for stdin"); pd.add_argument("--out"); pd.add_argument("--title", default="")
     sp.add_parser("validate-plugin"); sp.add_parser("footprint")
     h = sp.add_parser("hook"); h.add_argument("event")
 
@@ -98,6 +99,17 @@ def main(argv=None):
     elif args.cmd == "report":
         import report as rp
         out(rp.render(json.loads(Path(args.findings_json).read_text()), args.title))
+    elif args.cmd == "pdf":
+        import pdfdoc, secretscan, re as _re
+        from ppcommon import project_dir
+        md = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8")
+        hits = {f["line"] for f in secretscan.scan_text(md)}  # never write a secret into a PDF: drop flagged lines
+        if hits:
+            md = "\n".join("[line removed by PP-Agent: possible secret]" if i in hits else l for i, l in enumerate(md.splitlines(), 1))
+        name = _re.sub(r"[^\w.-]+", "-", Path(args.input).stem if args.input != "-" else "report").strip("-") or "report"
+        dest = Path(args.out) if args.out else Path(load_config().get("output", {}).get("pdf_dir") or project_dir() / "pp-agent-reports") / f"{name}.pdf"
+        res = pdfdoc.md_to_pdf(md, dest, args.title)
+        res["secret_lines_removed"] = len(hits); out(res)
     elif args.cmd == "validate-plugin":
         import validate_plugin
         e = validate_plugin.run(); out({"valid": not e, "errors": e}); return 1 if e else 0

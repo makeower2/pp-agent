@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from ppcommon import PLUGIN_ROOT as R
 
-REQUIRED_SKILLS = "pp-agent research competitor business pricing marketing voucher creative security code architect developer test design data documents seo database performance integrate automate project audit report settings autopilot".split()
+REQUIRED_SKILLS = "pp-agent research competitor business pricing marketing voucher creative security code architect developer test design data documents seo database performance integrate automate project audit report settings autopilot pdf".split()
 
 
 def fm(path):

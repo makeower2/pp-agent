@@ -29,3 +29,5 @@ Limitation: `modules.*`, `autonomy.*`, `max_parallel_agents`, `max_output_lines`
 `autonomy.initial_survey` (default true): the first reply in each new project starts with a "PP-Agent first look" (profile + findings + suggestions), even if you only say hello. `autonomy.auto_checks`: `session_start_scan`, `post_edit_scan` (both default true), `max_files` (20000; larger projects/home directory are skipped at session start).
 
 `autopilot`: `enabled` (informational), `cron` (default `30 8 * * 1`, local time), `scope` (`safe-fix` default | `report-only`), `projects`, `offer_once` (default true; set false to never show the offer). State lives in `${CLAUDE_PLUGIN_DATA}/autopilot.json`. See [autopilot.md](autopilot.md).
+
+`output`: `pdf_reports` (default true: substantial answers are also saved as PDF), `pdf_dir` (default empty = `<project>/pp-agent-reports/`). Tip: add `pp-agent-reports/` to `.gitignore` if you do not want the PDFs committed.

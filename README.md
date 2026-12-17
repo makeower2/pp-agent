@@ -30,6 +30,7 @@ Requires Python ≥ 3.10 (`python3` on PATH). Optional: `python3 -m pip install 
 ## Zero-typing mode (default)
 After install nothing has to be typed or configured: 
 - **First session in a project:** Claude opens with a "PP-Agent first look" — what the project is, top findings, 3–5 prioritised suggestions — even if your first message is just "hi". Nothing is typed or configured before that.
+- **PDF reports:** advice, findings and plans are saved as a PDF (`pp-agent-reports/`) and summarised in chat; opt out with `output.pdf_reports=false`.
 - **Session start:** a hook scans files changed since your last session (zero model tokens, secrets masked) and, if it finds high-severity candidates, Claude mentions them in its first reply.
 - **After every file edit:** a hook scans the edited file and tells Claude to fix credentials/vulnerabilities right away.
 - **Every request:** Claude routes non-trivial tasks through PP-Agent on its own.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-12-17
+### Added
+- **PDF output:** `pp.py pdf` converts Markdown to a real PDF (stdlib only; embedded TrueType, Czech diacritics, headings, lists, tables, code, page numbers). New `pdf` skill; the orchestrator and the session-start hook make Claude put every substantial answer (advice, findings, plans) into a PDF in `pp-agent-reports/` and summarise it in chat. Lines that look like secrets are removed before writing. Config: `output.pdf_reports`, `output.pdf_dir`.
+- Without a system TrueType font the PDF falls back to built-in Helvetica (diacritics folded to ASCII). Files are ~1 MB because whole fonts are embedded (no subsetting yet).
+
 ## 0.1.5 — 2026-12-17
 ### Added
 - **First look:** in the first session of every project the hook gives Claude a zero-token project profile (languages, stack, git state, missing hygiene) plus the first-run findings and tells it to open its first reply with a short survey and suggestions, no matter what the user types. Opt out: `autonomy.initial_survey=false`.
